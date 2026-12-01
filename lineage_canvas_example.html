@@ -1184,7 +1184,7 @@ parse_Primary(n.content)}catch(l){}a="/EncryptionInfo";n=Qe.find(e,a);if(!n||!n.
     }
 
     .open-btn::after {
-      content: "Open";
+      content: attr(data-short-label);
       font-size: 12px;
     }
 
@@ -1208,67 +1208,67 @@ parse_Primary(n.content)}catch(l){}a="/EncryptionInfo";n=Qe.find(e,a);if(!n||!n.
 <div class="topbar">
   <div class="topbar-head">
     <div>
-      <h1 class="title">Lineage Cnavas <span>/ Table Lineage</span></h1>
-      <div class="subtitle">Explore table lineage across reference and trigger relationships</div>
+      <h1 class="title">Lineage Cnavas <span data-ko="/ 테이블 계보">/ Table Lineage</span></h1>
+      <div class="subtitle" data-ko="참조와 트리거 관계를 따라 테이블 계보를 탐색합니다">Explore table lineage across reference and trigger relationships</div>
     </div>
-    <div class="updated-at">Updated <strong id="dataUpdatedAt"></strong></div>
+    <div class="updated-at"><span data-ko="업데이트">Updated</span> <strong id="dataUpdatedAt"></strong></div>
   </div>
 
   <div class="primary-row">
     <div class="search-area">
       <div class="search-hero">
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Search by table, schema, or database" aria-label="Search tables" aria-autocomplete="list" aria-controls="autocomplete" aria-expanded="false" />
+        <input id="search" type="search" placeholder="Search by table, schema, or database" data-ko-placeholder="테이블, 스키마 또는 데이터베이스 검색" aria-label="Search tables" data-ko-aria-label="테이블 검색" aria-autocomplete="list" aria-controls="autocomplete" aria-expanded="false" />
       </div>
-      <div id="autocomplete" class="autocomplete" role="listbox" aria-label="Table search results"></div>
+      <div id="autocomplete" class="autocomplete" role="listbox" aria-label="Table search results" data-ko-aria-label="테이블 검색 결과"></div>
     </div>
-    <button id="searchBtn" class="btn primary open-btn">Open table</button>
+    <button id="searchBtn" class="btn primary open-btn" data-short-label="Open" data-ko-short-label="열기" data-ko="테이블 열기">Open table</button>
   </div>
 
   <div class="control-row">
-    <div class="control-cluster" role="group" aria-label="Relationship filters">
-      <span class="cluster-label">Relation</span>
+    <div class="control-cluster" role="group" aria-label="Relationship filters" data-ko-aria-label="관계 필터">
+      <span class="cluster-label" data-ko="관계">Relation</span>
       <div class="segmented">
         <label class="segment reference active" id="referenceToggle">
           <input type="checkbox" id="showReference" checked>
           <span class="segment-mark"></span>
-          <span>Reference</span>
+          <span data-ko="참조">Reference</span>
         </label>
         <label class="segment trigger active" id="triggerToggle">
           <input type="checkbox" id="showTrigger" checked>
           <span class="segment-mark"></span>
-          <span>Trigger</span>
+          <span data-ko="트리거">Trigger</span>
         </label>
       </div>
     </div>
 
-    <div class="control-cluster" role="group" aria-label="Direction filters">
-      <span class="cluster-label">Direction</span>
+    <div class="control-cluster" role="group" aria-label="Direction filters" data-ko-aria-label="방향 필터">
+      <span class="cluster-label" data-ko="방향">Direction</span>
       <label class="direction-check-btn" id="parentsToggle">
         <input type="checkbox" id="showParents" checked>
-        <span>Upstream</span>
+        <span data-ko="선행">Upstream</span>
       </label>
       <label class="direction-check-btn" id="childrenToggle">
         <input type="checkbox" id="showChildren" checked>
-        <span>Downstream</span>
+        <span data-ko="후행">Downstream</span>
       </label>
     </div>
 
     <div class="view-actions">
-      <button id="expandUpBtn" class="btn" title="Expand all upstream tables">Expand upstream</button>
-      <button id="collapseBtn" class="btn" title="Collapse all expanded tables">Collapse all</button>
-      <button id="fitBtn" class="btn" title="Fit all visible tables in the graph">Fit graph</button>
-      <button id="resetViewBtn" class="btn" title="Reset zoom to 100% and center the root table">Reset view</button>
-      <button id="resetGraphBtn" class="btn danger-ghost" title="Reset the graph to the current root table">Reset graph</button>
-      <button id="zoomInBtn" class="btn icon-btn" title="Zoom in" aria-label="Zoom in">＋</button>
-      <button id="zoomOutBtn" class="btn icon-btn" title="Zoom out" aria-label="Zoom out">－</button>
+      <button id="expandUpBtn" class="btn" title="Expand all upstream tables" data-ko-title="모든 선행 테이블 펼치기" data-ko="선행 펼치기">Expand upstream</button>
+      <button id="collapseBtn" class="btn" title="Collapse all expanded tables" data-ko-title="펼친 테이블 모두 접기" data-ko="모두 접기">Collapse all</button>
+      <button id="fitBtn" class="btn" title="Fit all visible tables in the graph" data-ko-title="표시된 테이블을 모두 화면에 맞추기" data-ko="화면 맞춤">Fit graph</button>
+      <button id="resetViewBtn" class="btn" title="Reset zoom to 100% and center the root table" data-ko-title="확대율을 100%로 되돌리고 기준 테이블을 가운데에 배치" data-ko="화면 초기화">Reset view</button>
+      <button id="resetGraphBtn" class="btn danger-ghost" title="Reset the graph to the current root table" data-ko-title="현재 기준 테이블에서 그래프 다시 시작" data-ko="그래프 초기화">Reset graph</button>
+      <button id="zoomInBtn" class="btn icon-btn" title="Zoom in" data-ko-title="확대" aria-label="Zoom in" data-ko-aria-label="확대">＋</button>
+      <button id="zoomOutBtn" class="btn icon-btn" title="Zoom out" data-ko-title="축소" aria-label="Zoom out" data-ko-aria-label="축소">－</button>
     </div>
 
     <div class="export-menu-wrap">
-      <button id="exportMenuBtn" class="btn export-btn" aria-haspopup="menu" aria-controls="exportMenu" aria-expanded="false">Export <span class="caret" aria-hidden="true">▾</span></button>
+      <button id="exportMenuBtn" class="btn export-btn" aria-haspopup="menu" aria-controls="exportMenu" aria-expanded="false"><span data-ko="내보내기">Export</span> <span class="caret" aria-hidden="true">▾</span></button>
       <div id="exportMenu" class="export-menu" role="menu">
-        <button id="exportVisibleBtn" role="menuitem">Visible XLSX</button>
-        <button id="exportAllBtn" role="menuitem">All XLSX</button>
+        <button id="exportVisibleBtn" role="menuitem" data-ko="현재 그래프 XLSX">Visible XLSX</button>
+        <button id="exportAllBtn" role="menuitem" data-ko="전체 관계 XLSX">All XLSX</button>
       </div>
     </div>
   </div>
@@ -1279,33 +1279,50 @@ parse_Primary(n.content)}catch(l){}a="/EncryptionInfo";n=Qe.find(e,a);if(!n||!n.
 
   <div id="suggestions"></div>
 </div>
-<main id="chart-wrap" aria-label="Interactive table lineage graph">
-  <svg id="chart" role="img" aria-label="Interactive table lineage graph" aria-describedby="graphDescription">
-    <desc id="graphDescription">Use the mouse to pan and zoom. Activate a table node to load more relationships, or collapse it when complete.</desc>
+<main id="chart-wrap" aria-label="Interactive table lineage graph" data-ko-aria-label="대화형 테이블 계보 그래프">
+  <svg id="chart" role="img" aria-label="Interactive table lineage graph" data-ko-aria-label="대화형 테이블 계보 그래프" aria-describedby="graphDescription">
+    <desc id="graphDescription" data-ko="마우스로 화면을 이동하거나 확대할 수 있습니다. 테이블 노드를 선택하면 관계를 더 표시하고, 모든 관계를 표시한 뒤 다시 선택하면 접습니다.">Use the mouse to pan and zoom. Activate a table node to load more relationships, or collapse it when complete.</desc>
     <g id="viewport"></g>
   </svg>
-  <div class="graph-legend" aria-label="Relationship legend">
-    <span class="legend-item"><i class="legend-line"></i>Reference</span>
-    <span class="legend-item"><i class="legend-line trigger"></i>Trigger</span>
-    <span class="legend-arrow">Arrow points downstream</span>
+  <div class="graph-legend" aria-label="Relationship legend" data-ko-aria-label="관계 범례">
+    <span class="legend-item"><i class="legend-line"></i><span data-ko="참조">Reference</span></span>
+    <span class="legend-item"><i class="legend-line trigger"></i><span data-ko="트리거">Trigger</span></span>
+    <span class="legend-arrow" data-ko="화살표는 후행 방향을 가리킵니다">Arrow points downstream</span>
   </div>
   <div class="minimap" aria-hidden="true">
-    <div class="minimap-title">Mini map</div>
+    <div class="minimap-title" data-ko="미니맵">Mini map</div>
     <svg id="minimap-svg"></svg>
   </div>
   <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
   <div id="nodeTooltip" class="node-tooltip" role="tooltip"></div>
-  <div class="help"><kbd>Drag</kbd> pan · <kbd>Wheel</kbd> zoom · <kbd>Click</kbd> load more / collapse · <kbd>Shift+Click</kbd> copy name · <kbd>Ctrl/Cmd+C</kbd> copy selected · <kbd>Ctrl+Click</kbd> new root · <kbd>Double-click</kbd> expand upstream</div>
+  <div class="help"><kbd data-ko="드래그">Drag</kbd> <span data-ko="이동">pan</span> · <kbd data-ko="휠">Wheel</kbd> <span data-ko="확대·축소">zoom</span> · <kbd data-ko="클릭">Click</kbd> <span data-ko="더 보기 / 접기">load more / collapse</span> · <kbd data-ko="Shift+클릭">Shift+Click</kbd> <span data-ko="이름 복사">copy name</span> · <kbd>Ctrl/Cmd+C</kbd> <span data-ko="선택 항목 복사">copy selected</span> · <kbd data-ko="Ctrl+클릭">Ctrl+Click</kbd> <span data-ko="기준 테이블 변경">new root</span> · <kbd data-ko="더블 클릭">Double-click</kbd> <span data-ko="선행 펼치기">expand upstream</span></div>
 </main>
 <footer class="project-footer">
-  <span>Developer <a href="https://github.com/jhoon-dev">jhoon-dev</a></span>
-  <a href="https://github.com/jhoon-dev/lineage-canvas/issues">Support via GitHub Issues</a>
-  <a href="https://jhoon-dev.github.io/lineage-canvas/">Privacy &amp; Legal</a>
-  <a href="https://github.com/jhoon-dev/lineage-canvas/blob/main/LICENSE" rel="license">MIT License</a>
+  <span><span data-ko="개발자">Developer</span> <a href="https://github.com/jhoon-dev">jhoon-dev</a></span>
+  <a href="https://github.com/jhoon-dev/lineage-canvas/issues" data-ko="GitHub 이슈 문의">Support via GitHub Issues</a>
+  <a href="https://jhoon-dev.github.io/lineage-canvas/" data-ko="개인정보 및 법적 안내">Privacy &amp; Legal</a>
+  <a href="https://github.com/jhoon-dev/lineage-canvas/blob/main/LICENSE" rel="license" data-ko="MIT 라이선스">MIT License</a>
 </footer>
 
 <script>
+const language = /^ko(?:-|$)/i.test(navigator.language) ? 'ko' : 'en';
+const tr = (english, korean) => language === 'ko' ? korean : english;
+
+document.documentElement.lang = language;
+if (language === 'ko') {
+  document.querySelectorAll('[data-ko]').forEach(element => {
+    element.textContent = element.dataset.ko;
+  });
+  for (const attribute of ['aria-label', 'placeholder', 'title', 'data-short-label']) {
+    const translation = `data-ko-${attribute.replace(/^data-/, '')}`;
+    document.querySelectorAll(`[${translation}]`).forEach(element => {
+      element.setAttribute(attribute, element.getAttribute(translation));
+    });
+  }
+}
+
 const PAYLOAD = {"data": {"tables": ["dw.dim_customer", "dw.fact_order", "mart.customer_seg", "mart.customer_seg_snapshot", "mart.sales_daily", "ods.customer", "ods.order", "raw.customer", "raw.order", "raw.product", "rpt.customer_dashboard", "rpt.dashboard_view", "rpt.sales_dashboard", "stg.customer", "stg.order", "stg.product"], "parents": {"reference": {"raw.product": [], "stg.product": [{"table": "raw.product", "weight": 1.0, "relation_type": "reference"}], "raw.order": [{"table": "ods.order", "weight": 1.0, "relation_type": "reference"}], "rpt.customer_dashboard": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}], "mart.sales_daily": [{"table": "dw.fact_order", "weight": 1.0, "relation_type": "reference"}, {"table": "stg.product", "weight": 1.0, "relation_type": "reference"}], "ods.customer": [], "dw.fact_order": [], "mart.customer_seg": [{"table": "dw.dim_customer", "weight": 1.0, "relation_type": "reference"}, {"table": "mart.customer_seg_snapshot", "weight": 1.0, "relation_type": "reference"}, {"table": "stg.customer", "weight": 1.0, "relation_type": "reference"}, {"table": "stg.order", "weight": 1.0, "relation_type": "reference"}], "dw.dim_customer": [], "stg.customer": [{"table": "raw.customer", "weight": 1.0, "relation_type": "reference"}], "rpt.sales_dashboard": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}, {"table": "mart.sales_daily", "weight": 1.0, "relation_type": "reference"}], "rpt.dashboard_view": [{"table": "rpt.sales_dashboard", "weight": 1.0, "relation_type": "reference"}], "raw.customer": [{"table": "ods.customer", "weight": 1.0, "relation_type": "reference"}], "ods.order": [], "stg.order": [{"table": "raw.order", "weight": 1.0, "relation_type": "reference"}], "mart.customer_seg_snapshot": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}]}, "trigger": {"raw.product": [], "stg.product": [], "raw.order": [], "rpt.customer_dashboard": [], "mart.sales_daily": [], "ods.customer": [], "dw.fact_order": [], "mart.customer_seg": [], "dw.dim_customer": [], "stg.customer": [], "rpt.sales_dashboard": [{"table": "mart.sales_daily", "weight": 1.0, "relation_type": "trigger"}], "rpt.dashboard_view": [{"table": "rpt.sales_dashboard", "weight": 1.0, "relation_type": "trigger"}], "raw.customer": [], "ods.order": [], "stg.order": [{"table": "raw.order", "weight": 1.0, "relation_type": "trigger"}], "mart.customer_seg_snapshot": []}}, "children": {"reference": {"raw.product": [{"table": "stg.product", "weight": 1.0, "relation_type": "reference"}], "stg.product": [{"table": "mart.sales_daily", "weight": 1.0, "relation_type": "reference"}], "raw.order": [{"table": "stg.order", "weight": 1.0, "relation_type": "reference"}], "rpt.customer_dashboard": [], "mart.sales_daily": [{"table": "rpt.sales_dashboard", "weight": 1.0, "relation_type": "reference"}], "ods.customer": [{"table": "raw.customer", "weight": 1.0, "relation_type": "reference"}], "dw.fact_order": [{"table": "mart.sales_daily", "weight": 1.0, "relation_type": "reference"}], "mart.customer_seg": [{"table": "mart.customer_seg_snapshot", "weight": 1.0, "relation_type": "reference"}, {"table": "rpt.customer_dashboard", "weight": 1.0, "relation_type": "reference"}, {"table": "rpt.sales_dashboard", "weight": 1.0, "relation_type": "reference"}], "dw.dim_customer": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}], "stg.customer": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}], "rpt.sales_dashboard": [{"table": "rpt.dashboard_view", "weight": 1.0, "relation_type": "reference"}], "rpt.dashboard_view": [], "raw.customer": [{"table": "stg.customer", "weight": 1.0, "relation_type": "reference"}], "ods.order": [{"table": "raw.order", "weight": 1.0, "relation_type": "reference"}], "stg.order": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}], "mart.customer_seg_snapshot": [{"table": "mart.customer_seg", "weight": 1.0, "relation_type": "reference"}]}, "trigger": {"raw.product": [], "stg.product": [], "raw.order": [{"table": "stg.order", "weight": 1.0, "relation_type": "trigger"}], "rpt.customer_dashboard": [], "mart.sales_daily": [{"table": "rpt.sales_dashboard", "weight": 1.0, "relation_type": "trigger"}], "ods.customer": [], "dw.fact_order": [], "mart.customer_seg": [], "dw.dim_customer": [], "stg.customer": [], "rpt.sales_dashboard": [{"table": "rpt.dashboard_view", "weight": 1.0, "relation_type": "trigger"}], "rpt.dashboard_view": [], "raw.customer": [], "ods.order": [], "stg.order": [], "mart.customer_seg_snapshot": []}}, "table_stats": {"raw.product": {"parent_count": 0, "child_count": 1, "reference_parent_count": 0, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 0, "out_weight": 1.0}, "stg.product": {"parent_count": 1, "child_count": 1, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 1.0, "out_weight": 1.0}, "raw.order": {"parent_count": 1, "child_count": 2, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 1, "in_weight": 1.0, "out_weight": 2.0}, "rpt.customer_dashboard": {"parent_count": 1, "child_count": 0, "reference_parent_count": 1, "reference_child_count": 0, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 1.0, "out_weight": 0}, "mart.sales_daily": {"parent_count": 2, "child_count": 2, "reference_parent_count": 2, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 1, "in_weight": 2.0, "out_weight": 2.0}, "ods.customer": {"parent_count": 0, "child_count": 1, "reference_parent_count": 0, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 0, "out_weight": 1.0}, "dw.fact_order": {"parent_count": 0, "child_count": 1, "reference_parent_count": 0, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 0, "out_weight": 1.0}, "mart.customer_seg": {"parent_count": 4, "child_count": 3, "reference_parent_count": 4, "reference_child_count": 3, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 4.0, "out_weight": 3.0}, "dw.dim_customer": {"parent_count": 0, "child_count": 1, "reference_parent_count": 0, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 0, "out_weight": 1.0}, "stg.customer": {"parent_count": 1, "child_count": 1, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 1.0, "out_weight": 1.0}, "rpt.sales_dashboard": {"parent_count": 3, "child_count": 2, "reference_parent_count": 2, "reference_child_count": 1, "trigger_parent_count": 1, "trigger_child_count": 1, "in_weight": 3.0, "out_weight": 2.0}, "rpt.dashboard_view": {"parent_count": 2, "child_count": 0, "reference_parent_count": 1, "reference_child_count": 0, "trigger_parent_count": 1, "trigger_child_count": 0, "in_weight": 2.0, "out_weight": 0}, "raw.customer": {"parent_count": 1, "child_count": 1, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 1.0, "out_weight": 1.0}, "ods.order": {"parent_count": 0, "child_count": 1, "reference_parent_count": 0, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 0, "out_weight": 1.0}, "stg.order": {"parent_count": 2, "child_count": 1, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 1, "trigger_child_count": 0, "in_weight": 2.0, "out_weight": 1.0}, "mart.customer_seg_snapshot": {"parent_count": 1, "child_count": 1, "reference_parent_count": 1, "reference_child_count": 1, "trigger_parent_count": 0, "trigger_child_count": 0, "in_weight": 1.0, "out_weight": 1.0}}, "relation_types": ["reference", "trigger"]}, "initial_table": "rpt.sales_dashboard", "max_neighbors_per_click": 80, "upstream_auto_depth": 12, "title": "Lineage Cnavas", "data_updated_at": "2026-08-10 15:45:26"};
+document.title = `${PAYLOAD.title} · ${tr('Table Lineage', '테이블 계보')}`;
 const DATA = PAYLOAD.data;
 const MAX_NEIGHBORS = PAYLOAD.max_neighbors_per_click || 80;
 const AUTO_DEPTH = PAYLOAD.upstream_auto_depth || 12;
@@ -1471,15 +1488,16 @@ function updateStatus() {
   const downstreamCount =
     (showReferenceEl.checked ? stats.reference_child_count || 0 : 0) +
     (showTriggerEl.checked ? stats.trigger_child_count || 0 : 0);
+  const copyLabel = tr('Copy full table name', '테이블 전체 이름 복사');
   info.innerHTML = `
-    <span class="status-chip selected" title="${escapeXml(selectedTable)}"><strong>Selected</strong> ${escapeXml(selectedTable)}</span>
-    <button id="copyTableBtn" class="status-chip copy-chip" type="button" title="Copy full table name" aria-label="Copy full table name">⧉ Copy name</button>
-    <span class="status-chip"><strong>${visibleNodes.size}</strong> nodes</span>
-    <span class="status-chip"><strong>${visibleEdges.size}</strong> edges</span>
-    <span class="status-chip"><strong>${expandedNodes.size}</strong> expanded</span>
-    <span class="status-chip"><strong>${upstreamCount}</strong> upstream</span>
-    <span class="status-chip"><strong>${downstreamCount}</strong> downstream</span>
-    <span class="status-chip"><strong>${(view.scale * 100).toFixed(0)}%</strong> zoom</span>
+    <span class="status-chip selected" title="${escapeXml(selectedTable)}"><strong>${tr('Selected', '선택')}</strong> ${escapeXml(selectedTable)}</span>
+    <button id="copyTableBtn" class="status-chip copy-chip" type="button" title="${copyLabel}" aria-label="${copyLabel}">⧉ ${tr('Copy name', '이름 복사')}</button>
+    <span class="status-chip"><strong>${visibleNodes.size}</strong> ${tr('nodes', '노드')}</span>
+    <span class="status-chip"><strong>${visibleEdges.size}</strong> ${tr('edges', '연결')}</span>
+    <span class="status-chip"><strong>${expandedNodes.size}</strong> ${tr('expanded', '펼침')}</span>
+    <span class="status-chip"><strong>${upstreamCount}</strong> ${tr('upstream', '선행')}</span>
+    <span class="status-chip"><strong>${downstreamCount}</strong> ${tr('downstream', '후행')}</span>
+    <span class="status-chip"><strong>${(view.scale * 100).toFixed(0)}%</strong> ${tr('zoom', '확대율')}</span>
   `;
 }
 
@@ -1488,7 +1506,9 @@ let copyToastTimer = null;
 function showCopyToast(table, copied) {
   if (!copyToast) return;
   window.clearTimeout(copyToastTimer);
-  copyToast.textContent = copied ? `Copied: ${table}` : `Copy failed: ${table}`;
+  copyToast.textContent = copied
+    ? `${tr('Copied', '복사 완료')}: ${table}`
+    : `${tr('Copy failed', '복사 실패')}: ${table}`;
   copyToast.classList.toggle('error', !copied);
   copyToast.classList.add('show');
   copyToastTimer = window.setTimeout(() => {
@@ -1501,14 +1521,14 @@ function showCopyFeedback(table, copied) {
 
   const button = document.getElementById('copyTableBtn');
   if (button) {
-    button.textContent = copied ? '✓ Copied' : 'Copy failed';
+    button.textContent = copied ? tr('✓ Copied', '✓ 복사 완료') : tr('Copy failed', '복사 실패');
     button.classList.toggle('copied', copied);
   }
 
   window.setTimeout(() => {
     const currentButton = document.getElementById('copyTableBtn');
     if (!currentButton) return;
-    currentButton.textContent = '⧉ Copy name';
+    currentButton.textContent = `⧉ ${tr('Copy name', '이름 복사')}`;
     currentButton.classList.remove('copied');
   }, 1600);
 }
@@ -1659,7 +1679,7 @@ function renderAutocomplete(query) {
   if (!autocompleteMatches.length) {
     autocomplete.style.display = 'block';
     searchInput.setAttribute('aria-expanded', 'true');
-    autocomplete.innerHTML = '<div class="autocomplete-item" role="option"><div class="autocomplete-main">No matches</div></div>';
+    autocomplete.innerHTML = `<div class="autocomplete-item" role="option"><div class="autocomplete-main">${tr('No matches', '검색 결과 없음')}</div></div>`;
     return;
   }
 
@@ -1671,7 +1691,7 @@ function renderAutocomplete(query) {
     return `
       <div class="autocomplete-item${active}" role="option" aria-selected="${i === autocompleteIndex}" data-index="${i}" data-table="${escapeXml(t)}">
         <div class="autocomplete-main">${highlightText(t, q)}</div>
-        <div class="autocomplete-sub">short: ${highlightText(shortName(t), q)} · parents ${stats.parent_count} · children ${stats.child_count}</div>
+        <div class="autocomplete-sub">${tr('Short name', '짧은 이름')}: ${highlightText(shortName(t), q)} · ${tr('upstream', '선행')} ${stats.parent_count} · ${tr('downstream', '후행')} ${stats.child_count}</div>
       </div>
     `;
   }).join('');
@@ -1726,10 +1746,10 @@ function findTable(query) {
 
 function showSuggestions(matches) {
   if (!matches.length) {
-    suggestions.innerHTML = 'No matches.';
+    suggestions.textContent = tr('No matches.', '검색 결과가 없습니다.');
     return;
   }
-  suggestions.innerHTML = 'Matches: ' + matches.map(t =>
+  suggestions.innerHTML = tr('Matches: ', '검색 결과: ') + matches.map(t =>
     `<a href="#" data-table="${escapeXml(t)}">${escapeXml(t)}</a>`
   ).join(' | ');
 
@@ -1743,7 +1763,7 @@ function showSuggestions(matches) {
 
 function startNewRoot(table) {
   if (!table || !DATA.tables.includes(table)) {
-    info.textContent = 'Table not found.';
+    info.textContent = tr('Table not found.', '테이블을 찾을 수 없습니다.');
     return;
   }
 
@@ -2014,7 +2034,7 @@ function tooltipList(items, maxItems=20) {
     return `${x.table}${w}`;
   });
 
-  const more = items.length > maxItems ? `\n... +${items.length - maxItems} more` : '';
+  const more = items.length > maxItems ? `\n... +${items.length - maxItems} ${tr('more', '개 더 보기')}` : '';
   return shown.join('\n') + more;
 }
 
@@ -2027,45 +2047,45 @@ function nodeTooltip(table, remaining) {
   const triggerChildren = relationChildren(table, 'trigger');
 
   return (
-    `Table: ${nameParts.table}
+    `${tr('Table', '테이블')}: ${nameParts.table}
 ` +
-    `Schema: ${nameParts.schema || '-'}
+    `${tr('Schema', '스키마')}: ${nameParts.schema || '-'}
 ` +
-    `Database: ${nameParts.database || '-'}
+    `${tr('Database', '데이터베이스')}: ${nameParts.database || '-'}
 ` +
-    `Full name: ${table}
+    `${tr('Full name', '전체 이름')}: ${table}
 
 ` +
-    `Reference U:${stats.reference_parent_count || 0} D:${stats.reference_child_count || 0}
+    `${tr('Reference', '참조')} ↑${stats.reference_parent_count || 0} ↓${stats.reference_child_count || 0}
 ` +
-    `Trigger U:${stats.trigger_parent_count || 0} D:${stats.trigger_child_count || 0}
+    `${tr('Trigger', '트리거')} ↑${stats.trigger_parent_count || 0} ↓${stats.trigger_child_count || 0}
 ` +
-    `Remaining: ${remaining}
+    `${tr('Remaining', '남은 연결')}: ${remaining}
 
 ` +
-    `[Reference Upstream]
+    `[${tr('Reference Upstream', '선행 참조')}]
 ${tooltipList(refParents, 25)}
 
 ` +
-    `[Reference Downstream]
+    `[${tr('Reference Downstream', '후행 참조')}]
 ${tooltipList(refChildren, 25)}
 
 ` +
-    `[Trigger Upstream]
+    `[${tr('Trigger Upstream', '선행 트리거')}]
 ${tooltipList(triggerParents, 25)}
 
 ` +
-    `[Trigger Downstream]
+    `[${tr('Trigger Downstream', '후행 트리거')}]
 ${tooltipList(triggerChildren, 25)}
 
 ` +
-    `Click: load more neighbors, or collapse when complete
+    `${tr('Click: load more neighbors, or collapse when complete', '클릭: 연결 더 보기 또는 접기')}
 ` +
-    `Shift+click: copy full name
+    `${tr('Shift+click: copy full name', 'Shift+클릭: 전체 이름 복사')}
 ` +
-    `Ctrl+click: new root
+    `${tr('Ctrl+click: new root', 'Ctrl+클릭: 기준 테이블 변경')}
 ` +
-    `Double-click: expand all upstream`
+    tr('Double-click: expand all upstream', '더블 클릭: 모든 선행 테이블 펼치기')
   );
 }
 
@@ -2136,7 +2156,7 @@ function nodeHTML(table, p) {
   const nameParts = objectNameParts(table);
   const label = truncate(nameParts.table, 32);
   const meta = truncate(table, 43);
-  const sub = `Ref ↑${stats.reference_parent_count || 0} ↓${stats.reference_child_count || 0} · Trg ↑${stats.trigger_parent_count || 0} ↓${stats.trigger_child_count || 0}`;
+  const sub = `${tr('Ref', '참조')} ↑${stats.reference_parent_count || 0} ↓${stats.reference_child_count || 0} · ${tr('Trg', '트리거')} ↑${stats.trigger_parent_count || 0} ↓${stats.trigger_child_count || 0}`;
   const expandedCls = expandedNodes.has(table) ? ' expanded' : '';
   const selectedCls = table === selectedTable ? ' selected' : '';
   const ttype = tableType(table);
@@ -2146,13 +2166,13 @@ function nodeHTML(table, p) {
     : '';
 
   return `
-    <g class="node ${kind}${expandedCls}${selectedCls} type-${ttype}" transform="translate(${p.x},${p.y})" data-table="${escapeXml(table)}" role="button" tabindex="0" aria-label="${escapeXml(table)} table. Press Enter to load more neighbors, or collapse when complete. Shift click to copy the full name.">
+    <g class="node ${kind}${expandedCls}${selectedCls} type-${ttype}" transform="translate(${p.x},${p.y})" data-table="${escapeXml(table)}" role="button" tabindex="0" aria-label="${escapeXml(table)} ${tr('table. Press Enter to load more neighbors, or collapse when complete. Shift click to copy the full name.', '테이블. Enter 키로 연결을 더 보거나 모두 표시된 연결을 접습니다. Shift 키와 함께 클릭하면 전체 이름을 복사합니다.')}">
       <rect x="${-p.w/2}" y="${-p.h/2}" width="${p.w}" height="${p.h}"></rect>
       ${badge}
       <text class="table-name" x="0" y="-19" text-anchor="middle">${escapeXml(label)}</text>
       <text class="object-meta" x="0" y="0" text-anchor="middle">${escapeXml(meta)}</text>
       <text class="subtext" x="0" y="19" text-anchor="middle">${escapeXml(sub)}</text>
-      ${expandedNodes.has(table) ? '<text class="expanded-label" x="0" y="33" text-anchor="middle">expanded</text>' : ''}
+      ${expandedNodes.has(table) ? `<text class="expanded-label" x="0" y="33" text-anchor="middle">${tr('expanded', '펼침')}</text>` : ''}
     </g>
   `;
 }
@@ -2168,7 +2188,8 @@ function render() {
     const directionCls = e.kind === 'parent' ? 'parent-link' : 'child-link';
     const relationCls = e.relation_type === 'trigger' ? 'trigger-link' : 'reference-link';
     const selectedCls = isSelectedEdge(e) ? ' selected-link' : '';
-    linksHTML += `<path class="link ${directionCls} ${relationCls}${selectedCls}" d="${linkPath(s.x+s.w/2, s.y, t.x-t.w/2, t.y)}"><title>${escapeXml(e.source)} → ${escapeXml(e.target)}&#10;relation: ${escapeXml(e.relation_type)}&#10;weight: ${e.weight}</title></path>`;
+    const relation = e.relation_type === 'trigger' ? tr('trigger', '트리거') : tr('reference', '참조');
+    linksHTML += `<path class="link ${directionCls} ${relationCls}${selectedCls}" d="${linkPath(s.x+s.w/2, s.y, t.x-t.w/2, t.y)}"><title>${escapeXml(e.source)} → ${escapeXml(e.target)}&#10;${tr('relation', '관계')}: ${relation}&#10;${tr('weight', '가중치')}: ${e.weight}</title></path>`;
   }
 
   const nodesHTML = Array.from(visibleNodes).map(t => {
@@ -2450,7 +2471,7 @@ function parentChildListRows() {
 
 function writeWorkbook(filename, sheets) {
   if (typeof XLSX === 'undefined') {
-    alert('The embedded XLSX library could not be loaded.');
+    alert(tr('The embedded XLSX library could not be loaded.', '내장 XLSX 라이브러리를 불러올 수 없습니다.'));
     return;
   }
 

@@ -1,12 +1,14 @@
 # Lineage Cnavas
 
+[Deployment in English](#installation) · [한국어 배포 안내](DEPLOYMENT.ko.md)
+
 Generate portable, interactive table and job lineage explorers as single HTML files.
 
 Lineage Cnavas reads table relationships through SQLAlchemy, builds upstream and downstream lineage, and embeds the result in a standalone HTML page. The generated page can be opened locally or published on any static host without running an application server.
 
 - Developer [jhoon-dev](https://github.com/jhoon-dev)
 - Support and bug reports [GitHub Issues](https://github.com/jhoon-dev/lineage-canvas/issues)
-- [Privacy & Legal](https://jhoon-dev.github.io/lineage-canvas/)
+- Privacy and legal notice [English](https://jhoon-dev.github.io/lineage-canvas/privacy.en.html) · [한국어](https://jhoon-dev.github.io/lineage-canvas/?lang=ko)
 - [MIT License](LICENSE)
 
 ## Features
@@ -17,6 +19,7 @@ Lineage Cnavas reads table relationships through SQLAlchemy, builds upstream and
 - Search, autocomplete, expand, collapse, pan, zoom, and minimap controls
 - CSV mapping export in Job Lineage and XLSX graph export in Table Lineage
 - Standalone HTML output that works offline, including exports
+- Korean and English interface with automatic language selection
 - `.env`-based configuration
 - Atomic output replacement so a failed build preserves the last valid page
 
@@ -37,6 +40,10 @@ python lineage_canvas.py --mode table  # Table Lineage: database table relations
 
 The page heading and browser title identify **Job Lineage** or **Table Lineage**.
 Omitting `--mode` keeps the existing Table Lineage behavior.
+
+## Language
+
+The CLI shows Korean when the operating system or terminal locale is Korean and English for all other locales. Both generated graphs use the viewing browser's preferred language, so the same HTML file works in either language. A Korean browser language selects Korean. Other browser languages select English. Input column names, table and job names, and CSV/XLSX export formats stay the same across languages.
 
 ## Job Lineage (CSV)
 
@@ -159,7 +166,8 @@ optional Playwright package is not installed.
 
 ## Requirements
 
-- Python 3.10 or newer
+Python 3.10 or newer is required. Table Lineage also requires the following.
+
 - A SQLAlchemy-compatible relational database
 - A database account with read-only access to the lineage table
 - A Python driver for the selected database
@@ -340,16 +348,17 @@ Then visit `http://localhost:8080/lineage_canvas.html`.
 
 ## Publish with GitHub Pages
 
-GitHub Pages serves static files; it does not run the Python generator or connect to the database. Generate the page before publishing it.
-The project's `docs/index.html` contains the privacy and legal notice. Use a separate filename for any graph you publish alongside it.
+GitHub Pages serves the generated static HTML. Run the generator in the environment that contains the input CSV or can access the database.
+The privacy and legal notice is available in Korean at `docs/index.html` and in English at `docs/privacy.en.html`. The site root selects the language from the browser, and both pages include a language link. Use a separate filename for any graph you publish alongside the notice.
 
-```dotenv
-OUTPUT_HTML=docs/lineage.html
+```bash
+python lineage_canvas.py --mode job --output docs/job-lineage.html
+python lineage_canvas.py --mode table --output docs/lineage.html
 ```
 
-Run the generator, review the result, and commit `docs/lineage.html`. In the repository settings, configure GitHub Pages to deploy from the `main` branch and `/docs` directory.
+Review the result and commit the HTML you want to publish. In the repository's **Settings → Pages**, select **Deploy from a branch** and choose the `main` branch and `/docs` directory. After deployment, open `/job-lineage.html` or `/lineage.html` under the Pages URL.
 
-The generated HTML contains the queried lineage data. Publish it only when all embedded database, schema, and table names are safe to disclose. For private databases, generate the page locally instead of exposing the database to GitHub-hosted runners.
+The generated HTML contains the input lineage data. Review the embedded job, database, schema, and table names and the relationships before publishing. Generate pages for private databases in an environment with approved access.
 
 ## Security
 

@@ -16,18 +16,21 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL, make_url
 
+from lineage_language import message
+
 
 PROJECT_NAME = "Lineage Cnavas"
 TEMPLATE_PATH = Path(__file__).resolve().with_name("lineage_canvas_template.html")
 ENV_PATH = Path(__file__).resolve().with_name(".env")
 LICENSE_PATH = TEMPLATE_PATH.with_name("LICENSE")
+CANVAS_LANGUAGE_PATH = TEMPLATE_PATH.with_name("canvas_language.js")
 SHEETJS_DIR = TEMPLATE_PATH.parent / "vendor" / "sheetjs"
 
 
 def _required_env(name: str) -> str:
     value = os.getenv(name, "").strip()
     if not value:
-        raise RuntimeError(f"필수 환경변수가 없습니다: {name}")
+        raise RuntimeError(message(f"Required environment variable is missing: {name}", f"필수 환경변수가 없습니다: {name}"))
     return value
 
 
@@ -35,7 +38,7 @@ def _quote_identifier(identifier: str, engine) -> str:
     """Validate and quote a possibly schema-qualified SQL identifier."""
     parts = identifier.split(".")
     if not parts or any(not re.fullmatch(r"[A-Za-z0-9_$]+", part) for part in parts):
-        raise ValueError(f"허용되지 않는 DB 식별자입니다: {identifier!r}")
+        raise ValueError(message(f"Invalid database identifier: {identifier!r}", f"허용되지 않는 DB 식별자입니다: {identifier!r}"))
     # Let the dialect fold ordinary names (notably Oracle's unquoted names)
     # while still quoting reserved words, mixed case, and numeric identifiers.
     quote = engine.dialect.identifier_preparer.quote
@@ -58,7 +61,7 @@ def _database_url() -> URL | str:
         try:
             port = int(port_text) if port_text else None
         except ValueError as exc:
-            raise ValueError("DB_PORT는 숫자여야 합니다.") from exc
+            raise ValueError(message("DB_PORT must be an integer.", "DB_PORT는 정수여야 합니다.")) from exc
 
         return URL.create(
             drivername=dialect,
@@ -75,7 +78,7 @@ def _database_url() -> URL | str:
         try:
             port = int(os.getenv("MYSQL_PORT", "3306"))
         except ValueError as exc:
-            raise ValueError("MYSQL_PORT는 숫자여야 합니다.") from exc
+            raise ValueError(message("MYSQL_PORT must be an integer.", "MYSQL_PORT는 정수여야 합니다.")) from exc
         return URL.create(
             drivername="mysql+pymysql",
             username=_required_env("MYSQL_USER"),
@@ -86,9 +89,10 @@ def _database_url() -> URL | str:
             query={"charset": "utf8mb4"},
         )
 
-    raise RuntimeError(
+    raise RuntimeError(message(
+        "Configure DATABASE_URL or database settings such as DB_DIALECT and DB_NAME.",
         "DATABASE_URL 또는 DB_DIALECT/DB_NAME 등의 DB 환경변수를 설정해 주세요."
-    )
+    ))
 
 
 def load_edges_from_database() -> pd.DataFrame:
@@ -297,7 +301,10 @@ def export_lineage_canvas_html(
         frames.append(clean_edges(trigger_edges, source_col, target_col, metric_col, relation_type="trigger", relation_col=relation_col))
 
     if not frames:
-        raise ValueError("edge_df 또는 reference_edges/trigger_edges 중 하나 이상을 전달해야 합니다.")
+        raise ValueError(message(
+            "Provide at least one of edge_df, reference_edges, or trigger_edges.",
+            "edge_df, reference_edges, trigger_edges 중 하나 이상을 전달해야 합니다.",
+        ))
 
     clean_df = pd.concat(frames, ignore_index=True)
     clean_df = clean_df.groupby(
@@ -318,7 +325,7 @@ def export_lineage_canvas_html(
         else:
             initial_table = ""
     elif initial_table not in data["table_stats"]:
-        raise ValueError(f"존재하지 않는 initial_table: {initial_table}")
+        raise ValueError(message(f"Unknown initial_table: {initial_table}", f"존재하지 않는 initial_table: {initial_table}"))
 
     if data_updated_at is None:
         data_updated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -351,15 +358,17 @@ def _render_canvas_html(template_path: Path, payload: dict, title: str, output_h
     try:
         html_template = template_path.read_text(encoding="utf-8")
     except FileNotFoundError as exc:
-        raise FileNotFoundError(
-            f"HTML 템플릿 파일을 찾을 수 없습니다: {template_path}"
-        ) from exc
+        raise FileNotFoundError(message(
+            f"HTML template file not found: {template_path}",
+            f"HTML 템플릿 파일을 찾을 수 없습니다: {template_path}",
+        )) from exc
 
     replacements = {
         "__TITLE__": html.escape(title),
         "__PROJECT_NAME__": PROJECT_NAME,
         "__PAYLOAD__": payload_json,
         "__PROJECT_LICENSE__": LICENSE_PATH.read_text(encoding="utf-8").rstrip(),
+        "__CANVAS_LANGUAGE__": CANVAS_LANGUAGE_PATH.read_text(encoding="utf-8"),
     }
     if "__SHEETJS__" in html_template:
         sheetjs = (SHEETJS_DIR / "xlsx.mini.min.js").read_text(encoding="utf-8")
@@ -396,14 +405,23 @@ export_lineage_explorer_html = export_lineage_canvas_html
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description=f"Generate a table or job {PROJECT_NAME} HTML file.")
-    parser.add_argument(
-        "--mode", choices=["job", "table"], default="table",
-        help="job: CSV Job Lineage; table: database Table Lineage (default)",
+    parser = argparse.ArgumentParser(
+        description=message(
+            f"Generate a table or job {PROJECT_NAME} HTML file.",
+            f"테이블 또는 작업 그래프를 {PROJECT_NAME} HTML 파일로 생성합니다.",
+        ),
+        add_help=False,
     )
-    parser.add_argument("--input", help="Job CSV (default: job_table_mapping.csv)")
-    parser.add_argument("--output", help="Generated HTML path")
-    parser.add_argument("--initial-job", help="Initially selected job_id")
+    options = parser.add_argument_group(message("options", "옵션"))
+    options.add_argument("-h", "--help", action="help", help=message("Show this help message and exit.", "도움말을 표시하고 종료합니다."))
+    options.add_argument(
+        "--mode", choices=["job", "table"], default="table",
+        help=message("job: CSV job lineage, table: database table lineage (default)",
+                     "job: CSV 기반 작업 계보, table: 데이터베이스 기반 테이블 계보 (기본값)"),
+    )
+    options.add_argument("--input", help=message("Job CSV (default: job_table_mapping.csv)", "작업 CSV (기본값: job_table_mapping.csv)"))
+    options.add_argument("--output", help=message("Generated HTML path", "생성할 HTML 파일 경로"))
+    options.add_argument("--initial-job", help=message("Initially selected job_id", "처음 선택할 job_id"))
     args = parser.parse_args()
     load_dotenv(ENV_PATH)
     if args.mode == "job":
@@ -415,10 +433,12 @@ def main():
             output_html=output_html,
             initial_job=args.initial_job,
         )
-        print(f"Created {Path(output_html).resolve()} ({len(data['jobs'])} jobs, {len(data['edges'])} edges)")
+        path, jobs, edges = Path(output_html).resolve(), len(data["jobs"]), len(data["edges"])
+        print(message(f"Created {path} ({jobs} jobs, {edges} edges)", f"{path} 생성 완료 (작업 {jobs}개, 연결 {edges}개)"))
         return
     if args.input or args.initial_job:
-        parser.error("--input and --initial-job require --mode job")
+        parser.error(message("--input and --initial-job require --mode job",
+                             "--input 및 --initial-job 옵션은 --mode job에서 사용하세요."))
     database_edges = load_edges_from_database()
     output_html = args.output or os.getenv("OUTPUT_HTML", "lineage_canvas.html")
     cleaned = export_lineage_canvas_html(
@@ -429,7 +449,8 @@ def main():
         upstream_auto_depth=int(os.getenv("UPSTREAM_AUTO_DEPTH", "12")),
         title=os.getenv("PAGE_TITLE", PROJECT_NAME),
     )
-    print(f"Created {Path(output_html).resolve()} ({len(cleaned)} edges)")
+    path, edges = Path(output_html).resolve(), len(cleaned)
+    print(message(f"Created {path} ({edges} edges)", f"{path} 생성 완료 (연결 {edges}개)"))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ async (page) => {
   page.on('request', request => { if (/^https?:/.test(request.url())) remoteRequests.push(request.url()); });
   await page.setViewportSize({width:1440,height:1000});
   await page.reload();
+  const korean = await page.locator('html').getAttribute('lang') === 'ko';
   await page.locator('.node').first().waitFor();
   assert(await page.locator('.node').count() === 7, 'Expected seven sample jobs');
   assert(await page.locator('.edge-label').count() === 5, 'Expected five deduplicated connections');
@@ -13,7 +14,7 @@ async (page) => {
   assert(await page.locator('.link.cyclic').count() === 2, 'Expected two cycle edges');
   checks.push('initial graph, deduplication, cycle rendering');
 
-  const five = page.locator('.edge-label').filter({hasText:'5 Tables'});
+  const five = page.locator('.edge-label').filter({hasText:korean ? '테이블 5개' : '5 Tables'});
   await five.click();
   assert(await page.locator('#table-dialog').evaluate(el => el.open), 'Edge dialog must open');
   const tables = await page.locator('#dialog-body li').allTextContents();
@@ -50,11 +51,11 @@ async (page) => {
   assert(await page.locator('.edge-label').count() === 2, 'Both cycle directions retained');
   await page.locator('#all').click();
   await page.locator('.node[data-job="J007"]').click();
-  assert((await page.locator('#details .warning').textContent()).includes('동일 테이블'), 'In-place read/write detail');
+  assert((await page.locator('#details .warning').textContent()).includes(korean ? '같은 작업이 읽고 쓰는 테이블' : 'both reads and writes'), 'In-place read/write detail');
   checks.push('table search, cycle traversal and in-place update');
 
   await page.locator('#diagnostics').click();
-  assert((await page.locator('#dialog-body').textContent()).includes('순환 그룹 1'), 'Cycle diagnostics');
+  assert((await page.locator('#dialog-body').textContent()).includes(korean ? '순환 그룹 1' : 'Cycle group 1'), 'Cycle diagnostics');
   assert(await page.locator('#dialog-body li').count() === 2, 'Diagnostics must list both cycle jobs');
   await page.keyboard.press('Escape');
   await page.locator('#scope').selectOption('both');

@@ -4,7 +4,8 @@ import unittest
 
 import pandas as pd
 
-from lineage_canvas import export_lineage_canvas_html
+from job_lineage import export_job_lineage_canvas_html, load_job_mapping_csv
+from lineage_canvas import example_edges, export_lineage_canvas_html
 
 try:
     from playwright.sync_api import sync_playwright
@@ -47,6 +48,39 @@ class TableLineageBrowserTests(unittest.TestCase):
 
     def edge_count(self):
         return self.page.locator("#viewport .link").count()
+
+    def test_both_canvases_select_korean_or_english_from_browser_locale(self):
+        table = Path(self.output.name) / "localized-table.html"
+        job = Path(self.output.name) / "localized-job.html"
+        export_lineage_canvas_html(example_edges(), str(table))
+        sample_csv = Path(__file__).resolve().parents[1] / "job_table_mapping.csv"
+        export_job_lineage_canvas_html(load_job_mapping_csv(sample_csv), str(job))
+
+        for locale, lang, fit, no_matches, shared_tables in [
+            ("ko-KR", "ko", "화면 맞춤", "검색 결과가 없습니다.", "테이블 5개"),
+            ("en-US", "en", "Fit graph", "No matches.", "5 Tables"),
+            ("fr-FR", "en", "Fit graph", "No matches.", "5 Tables"),
+        ]:
+            with self.subTest(locale=locale):
+                page = self.browser.new_page(locale=locale, offline=True)
+                try:
+                    page.goto(table.as_uri())
+                    self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                    self.assertEqual(page.locator("#fitBtn").inner_text(), fit)
+                    self.assertIn("테이블 계보" if lang == "ko" else "Table Lineage", page.title())
+
+                    page.goto(job.as_uri())
+                    self.assertEqual(page.locator("html").get_attribute("lang"), lang)
+                    self.assertEqual(page.locator("#fit").inner_text(), fit)
+                    self.assertIn("작업 계보" if lang == "ko" else "Job Lineage", page.title())
+                    page.locator("#search").fill("no-matching-job")
+                    self.assertEqual(page.locator("#results").inner_text().strip(), no_matches)
+                    page.locator("#search").fill("")
+                    page.locator(".edge-label").filter(has_text=shared_tables).press("Enter")
+                    self.assertEqual(page.locator("#dialog-title").inner_text(), shared_tables)
+                    self.assertEqual(page.locator("#dialog-body li").count(), 5)
+                finally:
+                    page.close()
 
     def test_enabling_direction_after_search_restores_neighbors(self):
         for direction, row, opposite in [

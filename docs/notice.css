@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #17233a;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+body { margin: 0; }
+main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-bottom: 1.25rem; }
+header p { margin: 0; color: #475569; font-weight: 650; }
+header nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+h1 { flex-basis: 100%; margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.25; }
+section { padding: 1.25rem 0; border-top: 1px solid #dbe1e8; }
+h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+section p { margin: .5rem 0 0; }
+a { color: #1d4ed8; text-underline-offset: .15em; }

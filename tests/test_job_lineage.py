@@ -1,5 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
+from io import StringIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,7 +18,7 @@ from job_lineage import (
     MAPPING_COLUMNS, build_job_lineage, export_job_lineage_canvas_html,
     load_job_mapping_csv, normalize_job_mapping,
 )
-from lineage_canvas import example_edges, export_lineage_canvas_html
+from lineage_canvas import example_edges, export_lineage_canvas_html, main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -130,7 +133,7 @@ class JobLineageTests(unittest.TestCase):
             (f"{header}\nextra,A,Job,t,WRITE\n", "컬럼 수.*줄 2"),
             (f'{header}\nA,"Multi\nline",t,READ\nB,Job,t\n', "컬럼 수.*줄 4"),
         ]
-        with tempfile.TemporaryDirectory() as tmp:
+        with patch.dict(os.environ, {"LC_ALL": "ko_KR.UTF-8"}), tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "mapping.csv"
             for content, message in cases:
                 with self.subTest(content=content):
@@ -242,7 +245,7 @@ class JobLineageTests(unittest.TestCase):
             self.assertIn("const PAYLOAD =", content)
             self.assertNotIn("__PAYLOAD__", content)
             self.assertIn("<title>Lineage Cnavas · Table Lineage</title>", content)
-            self.assertIn("<span>/ Table Lineage</span>", content)
+            self.assertIn('<span data-ko="/ 테이블 계보">/ Table Lineage</span>', content)
             self.assertIn("MIT License", content)
             self.assertIn("Apache License", content)
             self.assertNotIn("__SHEETJS__", content)
@@ -257,17 +260,32 @@ class JobLineageTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), "previous")
 
     def test_cli_default_job_input_and_legacy_compatibility_without_database(self):
+        env = {**os.environ, "LC_ALL": "en_US.UTF-8", "PYTHONIOENCODING": "utf-8"}
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "job.html"
-            result = subprocess.run([sys.executable, str(ROOT / "lineage_canvas.py"), "--mode", "job", "--output", str(path)], cwd=ROOT, capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(ROOT / "lineage_canvas.py"), "--mode", "job", "--output", str(path)], cwd=ROOT, capture_output=True, encoding="utf-8", env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("7 jobs, 5 edges", result.stdout)
             content = path.read_text(encoding="utf-8")
             self.assertIn("<title>Lineage Cnavas · Job Lineage</title>", content)
-            self.assertIn("<h1>Lineage Cnavas <span>/ Job Lineage</span></h1>", content)
-            result = subprocess.run([sys.executable, str(ROOT / "lineage_canvas.py"), "--mode", "job", "--input", str(ROOT / "examples/legacy_job_lineage.csv"), "--output", str(path)], cwd=ROOT, capture_output=True, text=True)
+            self.assertIn('<h1>Lineage Cnavas <span data-ko="/ 작업 계보">/ Job Lineage</span></h1>', content)
+            result = subprocess.run([sys.executable, str(ROOT / "lineage_canvas.py"), "--mode", "job", "--input", str(ROOT / "examples/legacy_job_lineage.csv"), "--output", str(path)], cwd=ROOT, capture_output=True, encoding="utf-8", env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("3 jobs, 2 edges", result.stdout)
+
+    def test_cli_uses_korean_or_english_help_from_terminal_locale(self):
+        for locale, help_text in [
+            ("ko_KR.UTF-8", "생성할 HTML 파일 경로"),
+            ("en_US.UTF-8", "Generated HTML path"),
+            ("fr_FR.UTF-8", "Generated HTML path"),
+        ]:
+            with self.subTest(locale=locale):
+                output = StringIO()
+                with patch.dict(os.environ, {"LC_ALL": locale}), patch.object(sys, "argv", ["lineage_canvas.py", "--help"]), redirect_stdout(output):
+                    with self.assertRaises(SystemExit) as result:
+                        main()
+                self.assertEqual(result.exception.code, 0)
+                self.assertIn(help_text, output.getvalue())
 
 
 if __name__ == "__main__":

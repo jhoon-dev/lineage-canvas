@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from lineage_canvas import PROJECT_NAME, _render_canvas_html
+from lineage_language import message
 
 MAPPING_COLUMNS = ["job_id", "job_name", "table_name", "relation_type"]
 LEGACY_COLUMNS = {"source_table", "target_table", "job_name"}
@@ -25,13 +26,18 @@ def load_job_mapping_csv(path: str | Path = "job_table_mapping.csv") -> pd.DataF
             rows = []
             for row in records:
                 if len(row) != len(columns):
-                    raise ValueError(
+                    raise ValueError(message(
+                        f"Wrong number of CSV columns (line {reader.line_num}): "
+                        f"expected {len(columns)}, got {len(row)}",
                         f"CSV 레코드의 컬럼 수가 일치하지 않습니다 (줄 {reader.line_num}): "
-                        f"{len(columns)}개 필요, {len(row)}개 입력"
-                    )
+                        f"{len(columns)}개 필요, {len(row)}개 입력",
+                    ))
                 rows.append(row)
         except csv.Error as exc:
-            raise ValueError(f"잘못된 CSV 형식 (줄 {reader.line_num}): {exc}") from exc
+            raise ValueError(message(
+                f"Invalid CSV format (line {reader.line_num}): {exc}",
+                f"잘못된 CSV 형식 (줄 {reader.line_num}): {exc}",
+            )) from exc
     return normalize_job_mapping(pd.DataFrame(rows, columns=columns))
 
 
@@ -40,7 +46,7 @@ def normalize_job_mapping(frame: pd.DataFrame) -> pd.DataFrame:
     df = frame.copy()
     df.columns = [str(col).strip().lstrip("\ufeff") for col in df.columns]
     if df.columns.duplicated().any():
-        raise ValueError("중복 CSV 컬럼이 있습니다.")
+        raise ValueError(message("Duplicate CSV columns.", "중복 CSV 컬럼이 있습니다."))
     for col in df.columns:
         df[col] = df[col].fillna("").astype(str).str.strip()
 
@@ -50,7 +56,11 @@ def normalize_job_mapping(frame: pd.DataFrame) -> pd.DataFrame:
         invalid = (df[MAPPING_COLUMNS] == "").any(axis=1) | ~df["relation_type"].isin(["READ", "WRITE"])
         if invalid.any():
             rows = [str(i + 2) for i, bad in enumerate(invalid) if bad]
-            raise ValueError("필수 값 또는 READ/WRITE 오류 (CSV 레코드): " + ", ".join(rows[:20]))
+            records = ", ".join(rows[:20])
+            raise ValueError(message(
+                f"Missing required value or invalid READ/WRITE type (CSV records): {records}",
+                f"필수 값 또는 READ/WRITE 오류 (CSV 레코드): {records}",
+            ))
     elif LEGACY_COLUMNS.issubset(df.columns):
         # Prefer supplied IDs; otherwise the legacy job_name is the stable identity.
         if "job_id" not in df.columns:
@@ -59,17 +69,27 @@ def normalize_job_mapping(frame: pd.DataFrame) -> pd.DataFrame:
             (df["source_table"] == "") & (df["target_table"] == "")
         )
         if invalid.any():
-            raise ValueError("기존 포맷에는 job_name과 source_table/target_table 중 하나 이상이 필요합니다.")
+            raise ValueError(message(
+                "The legacy format requires job_name and at least one of source_table and target_table.",
+                "기존 포맷에는 job_name과 source_table/target_table 중 하나 이상이 필요합니다.",
+            ))
         reads = df[["job_id", "job_name", "source_table"]].rename(columns={"source_table": "table_name"})
         writes = df[["job_id", "job_name", "target_table"]].rename(columns={"target_table": "table_name"})
         df = pd.concat([reads.assign(relation_type="READ"), writes.assign(relation_type="WRITE")], ignore_index=True)
         df = df[df["table_name"] != ""]
     else:
-        raise ValueError("CSV 컬럼은 job_id,job_name,table_name,relation_type 또는 source_table,target_table,job_name 이어야 합니다.")
+        raise ValueError(message(
+            "Expected CSV columns job_id,job_name,table_name,relation_type or source_table,target_table,job_name.",
+            "CSV에는 job_id,job_name,table_name,relation_type 또는 source_table,target_table,job_name 컬럼이 필요합니다.",
+        ))
 
     conflicts = df.groupby("job_id")["job_name"].nunique()
     if (conflicts > 1).any():
-        raise ValueError("동일 job_id에 서로 다른 job_name이 있습니다: " + ", ".join(conflicts[conflicts > 1].index))
+        ids = ", ".join(conflicts[conflicts > 1].index)
+        raise ValueError(message(
+            f"Conflicting job_name values for the same job_id: {ids}",
+            f"동일 job_id에 서로 다른 job_name이 있습니다: {ids}",
+        ))
     return df[MAPPING_COLUMNS].drop_duplicates().sort_values(MAPPING_COLUMNS).reset_index(drop=True)
 
 
@@ -181,7 +201,7 @@ def export_job_lineage_canvas_html(
 ) -> dict:
     data = build_job_lineage(mapping)
     if initial_job is not None and initial_job not in {job["id"] for job in data["jobs"]}:
-        raise ValueError(f"존재하지 않는 initial_job: {initial_job}")
+        raise ValueError(message(f"Unknown initial_job: {initial_job}", f"존재하지 않는 initial_job: {initial_job}"))
     payload = {"data": data, "initial_job": initial_job, "title": title,
                "data_updated_at": data_updated_at or datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
     _render_canvas_html(TEMPLATE_PATH, payload, title, output_html)

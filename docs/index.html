@@ -4,28 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>개인정보 및 법적 안내 | Lineage Cnavas</title>
-  <style>
-    :root {
-      color-scheme: light;
-      background: #f8fafc;
-      color: #17233a;
-      font: 16px/1.7 system-ui, sans-serif;
+  <link rel="stylesheet" href="notice.css">
+  <link rel="alternate" hreflang="en" href="privacy.en.html">
+  <script>
+    const preference = new URLSearchParams(location.search).get('lang');
+    if (preference === 'en' || (preference !== 'ko' && !/^ko(?:-|$)/i.test(navigator.language))) {
+      const englishNotice = new URL('privacy.en.html', location.href);
+      englishNotice.hash = location.hash;
+      location.replace(englishNotice);
     }
-    body { margin: 0; }
-    main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
-    header { padding-bottom: 1.25rem; }
-    header p { margin: 0; color: #475569; font-weight: 650; }
-    h1 { margin: .25rem 0 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.25; }
-    section { padding: 1.25rem 0; border-top: 1px solid #dbe1e8; }
-    h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
-    section p { margin: .5rem 0 0; }
-    a { color: #1d4ed8; text-underline-offset: .15em; }
-  </style>
+  </script>
 </head>
 <body>
   <main>
     <header>
       <p>Lineage Cnavas</p>
+      <nav aria-label="문서 언어"><span aria-current="page">한국어</span><a href="privacy.en.html" lang="en" hreflang="en">English</a></nav>
       <h1>개인정보 및 법적 안내</h1>
     </header>
     <section aria-labelledby="local-data">
