@@ -1,8 +1,13 @@
-# LineageCanvas
+# Lineage Cnavas
 
 Generate portable, interactive table and job lineage explorers as single HTML files.
 
-LineageCanvas reads table relationships through SQLAlchemy, builds upstream and downstream lineage, and embeds the result in a standalone HTML page. The generated page can be opened locally or published on any static host without running an application server.
+Lineage Cnavas reads table relationships through SQLAlchemy, builds upstream and downstream lineage, and embeds the result in a standalone HTML page. The generated page can be opened locally or published on any static host without running an application server.
+
+- Developer [jhoon-dev](https://github.com/jhoon-dev)
+- Support and bug reports [GitHub Issues](https://github.com/jhoon-dev/lineage-canvas/issues)
+- [Privacy & Legal](https://jhoon-dev.github.io/lineage-canvas/)
+- [MIT License](LICENSE)
 
 ## Features
 
@@ -204,7 +209,7 @@ SQLite uses Python's built-in driver and needs no additional package.
 
 ## Lineage table format
 
-By default, LineageCanvas reads a table named `table_lineage` with these columns:
+By default, Lineage Cnavas reads a table named `table_lineage` with these columns:
 
 | Column | Description | Example |
 | --- | --- | --- |
@@ -291,13 +296,13 @@ LINEAGE_RELATION_COLUMN=relation_type
 LINEAGE_METRIC_COLUMN=edge_count
 
 OUTPUT_HTML=lineage_canvas.html
-PAGE_TITLE=LineageCanvas
+PAGE_TITLE=Lineage Cnavas
 INITIAL_TABLE=
 MAX_NEIGHBORS_PER_CLICK=80
 UPSTREAM_AUTO_DEPTH=12
 ```
 
-`INITIAL_TABLE` is optional. When omitted, LineageCanvas selects a suitable root table automatically. A configured name must exactly match one of the tables in the lineage graph.
+`INITIAL_TABLE` is optional. When omitted, Lineage Cnavas selects a suitable root table automatically. A configured name must exactly match one of the tables in the lineage graph.
 
 `MAX_NEIGHBORS_PER_CLICK` controls the batch size for each direction and relation
 type. When a node has more matching relationships, click it again (or press
@@ -336,12 +341,13 @@ Then visit `http://localhost:8080/lineage_canvas.html`.
 ## Publish with GitHub Pages
 
 GitHub Pages serves static files; it does not run the Python generator or connect to the database. Generate the page before publishing it.
+The project's `docs/index.html` contains the privacy and legal notice. Use a separate filename for any graph you publish alongside it.
 
 ```dotenv
-OUTPUT_HTML=docs/index.html
+OUTPUT_HTML=docs/lineage.html
 ```
 
-Run the generator, review the result, and commit `docs/index.html`. In the repository settings, configure GitHub Pages to deploy from the `main` branch and `/docs` directory.
+Run the generator, review the result, and commit `docs/lineage.html`. In the repository settings, configure GitHub Pages to deploy from the `main` branch and `/docs` directory.
 
 The generated HTML contains the queried lineage data. Publish it only when all embedded database, schema, and table names are safe to disclose. For private databases, generate the page locally instead of exposing the database to GitHub-hosted runners.
 
@@ -363,11 +369,11 @@ from lineage_canvas import example_edges, export_lineage_canvas_html
 export_lineage_canvas_html(
     edge_df=example_edges(),
     output_html="lineage_canvas_example.html",
-    title="LineageCanvas",
+    title="Lineage Cnavas",
 )
 ```
 
 ## License
 
-LineageCanvas is available under the [MIT License](LICENSE).
+Lineage Cnavas is available under the [MIT License](LICENSE). Generated HTML includes the MIT license and its copyright notice.
 Table Lineage embeds the [SheetJS Community Edition 0.20.3 mini build](https://docs.sheetjs.com/docs/getting-started/installation/standalone/) for offline XLSX export. The [Apache 2.0 license](vendor/sheetjs/LICENSE) ships with the repository and is included in generated Table Lineage HTML.

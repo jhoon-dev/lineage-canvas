@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from lineage_canvas import _render_canvas_html
+from lineage_canvas import PROJECT_NAME, _render_canvas_html
 
 MAPPING_COLUMNS = ["job_id", "job_name", "table_name", "relation_type"]
 LEGACY_COLUMNS = {"source_table", "target_table", "job_name"}
@@ -176,7 +176,7 @@ def build_job_lineage(mapping: pd.DataFrame) -> dict:
 
 def export_job_lineage_canvas_html(
     mapping: pd.DataFrame, output_html: str = "job_lineage_canvas.html",
-    initial_job: str | None = None, title: str = "LineageCanvas · Job Lineage",
+    initial_job: str | None = None, title: str = f"{PROJECT_NAME} · Job Lineage",
     data_updated_at: str | None = None,
 ) -> dict:
     data = build_job_lineage(mapping)

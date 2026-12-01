@@ -1,4 +1,7 @@
 <!doctype html>
+<!--
+__PROJECT_LICENSE__
+-->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -11,11 +14,14 @@ button,input,select{font:inherit}button,select{cursor:pointer}button,input,selec
 header{background:white;border-bottom:1px solid var(--line);padding:18px 24px 14px;z-index:2}.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:21px;letter-spacing:-.6px;margin:0}h1 span{color:var(--blue)}.sub,small{color:var(--muted);font-size:12px}.sub{margin:3px 0 14px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.searchbox{position:relative;flex:1;min-width:210px;max-width:470px}#search{width:100%;background:#f8fafc}#results{position:absolute;top:44px;width:100%;max-height:340px;overflow:auto;background:white;box-shadow:0 12px 30px #16243b22;border-radius:8px;z-index:5}#results button{display:block;text-align:left;width:100%;border-radius:0;border:0;border-bottom:1px solid var(--line)}#results small{display:block;overflow-wrap:anywhere}.spacer{flex:1}.primary{background:#eaf2ff;border-color:#bad1f8;color:#1d4ed8}
 main{display:flex;flex:1;min-height:0}.canvas{position:relative;flex:1;min-width:0;overflow:hidden}#chart{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background-image:radial-gradient(#d6e0ec 1px,transparent 1px);background-size:20px 20px}#chart.panning{cursor:grabbing}.node{cursor:pointer}.node .card{fill:white;stroke:#cbd7e5;stroke-width:1.3;filter:drop-shadow(0 3px 4px #16243b0b)}.node.selected .card{stroke:var(--blue);stroke-width:2.5}.node.cyclic .card{stroke:#d69a43}.node text{font-size:12px;fill:var(--ink)}.node .name{font-size:15px;font-weight:700}.node .meta{font-size:10px;fill:var(--muted)}.node .read{fill:#2563eb;font-size:10px;font-weight:700}.node .write{fill:#047857;font-size:10px;font-weight:700}.node .cycle-badge{fill:var(--amber);font-size:10px;font-weight:700}.node .more{fill:var(--muted);font-size:10px}.link{fill:none;stroke:#97adc8;stroke-width:1.6;marker-end:url(#arrow)}.link.cyclic{stroke:#c48a34;stroke-dasharray:5 4;marker-end:url(#cycleArrow)}.edge-hit{fill:none;stroke:transparent;stroke-width:18;cursor:pointer}.edge-label{cursor:pointer}.edge-label rect{fill:white;stroke:#cbd7e5}.edge-label text{font-size:11px;font-weight:650;fill:#385b84;pointer-events:none}.edge-label.cyclic rect{fill:#fff8ec;stroke:#dfb879}.edge-label:hover rect{fill:#eaf2ff;stroke:var(--blue)}.legend{position:absolute;bottom:18px;left:20px;display:flex;gap:15px;color:var(--muted);font-size:11px;background:#ffffffed;border:1px solid var(--line);padding:8px 12px;border-radius:8px;pointer-events:none}.legend .cycle{color:var(--amber)}.zoom{position:absolute;right:18px;bottom:18px;display:flex;gap:4px}.zoom button{min-width:36px;padding:7px}#empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none}#empty[hidden]{display:none}aside{width:325px;flex-shrink:0;overflow:auto;border-left:1px solid var(--line);background:white;padding:22px}aside h2{font-size:18px;margin:0 0 4px;overflow-wrap:anywhere}aside h3,dialog h3{font-size:12px;letter-spacing:.04em;margin:22px 0 8px}.id{color:var(--muted);font:12px ui-monospace,monospace;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px}.table-list{list-style:none;padding:0;margin:0}.table-list li{padding:7px 0;border-bottom:1px solid #edf1f6;font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.counts{display:flex;gap:8px;margin:16px 0}.pill{background:#eff5ff;color:#2459a5;padding:4px 8px;border-radius:5px;font-size:11px}.pill.write{background:#eaf8f2;color:#047857}.warning{background:#fff7e9;color:#87520d;border-radius:7px;padding:10px;font-size:12px;margin-top:12px}.neighbors{display:flex;gap:6px;flex-wrap:wrap}.neighbors button{font-size:11px;max-width:100%;overflow-wrap:anywhere;text-align:left}footer{padding:7px 22px;border-top:1px solid var(--line);background:white;font-size:11px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:min(600px,92vw);max-height:80vh;color:var(--ink);box-shadow:0 24px 90px #16243b44}dialog::backdrop{background:#16243b66}dialog h2{font-size:18px;margin:0;overflow-wrap:anywhere}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.dialog-head button{padding:3px 10px;font-size:20px}dialog .table-list{max-height:46vh;overflow:auto}dialog .route{margin:10px 0;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:900px){aside{width:270px;padding:16px}header{padding:14px}.updated{display:none}.legend{max-width:60%;flex-wrap:wrap;gap:4px 10px}}@media(max-width:620px){main{flex-direction:column}aside{width:100%;height:230px;border-left:0;border-top:1px solid var(--line)}.canvas{min-height:260px}.sub{margin-bottom:8px}.toolbar{gap:5px}button,select{padding:7px 9px}.legend{display:none}body{height:auto;min-height:100dvh}main{min-height:600px}#chart{position:absolute;inset:0}}
+footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.project-links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px}
+.project-links a{color:var(--blue)}
 </style>
 </head>
 <body>
 <header>
-  <div class="heading"><h1>LineageCanvas <span>/ Job Lineage</span></h1><small class="updated" id="updated"></small></div>
+  <div class="heading"><h1>__PROJECT_NAME__ <span>/ Job Lineage</span></h1><small class="updated" id="updated"></small></div>
   <p class="sub">Job의 READ → WRITE 흐름을 탐색합니다. 연결선의 테이블 개수를 누르면 공유 테이블 전체를 볼 수 있습니다.</p>
   <div class="toolbar">
     <div class="searchbox"><input id="search" type="search" placeholder="Job 이름, ID 또는 테이블 검색" aria-label="Job 또는 테이블 검색" aria-controls="results" autocomplete="off"><div id="results" hidden></div></div>
@@ -34,7 +40,15 @@ main{display:flex;flex:1;min-height:0}.canvas{position:relative;flex:1;min-width
   </section>
   <aside id="details" aria-label="선택한 Job 상세"><h2>Job을 선택하세요</h2><p class="hint">각 노드에서 READ / WRITE 테이블을 확인하고, 선택한 Job의 전체 목록과 선후행 Job을 탐색하세요.</p></aside>
 </main>
-<footer id="status" role="status"></footer>
+<footer>
+  <div id="status" role="status"></div>
+  <div class="project-links">
+    <span>개발자 <a href="https://github.com/jhoon-dev">jhoon-dev</a></span>
+    <a href="https://github.com/jhoon-dev/lineage-canvas/issues">GitHub 이슈 문의</a>
+    <a href="https://jhoon-dev.github.io/lineage-canvas/">개인정보 및 법적 안내</a>
+    <a href="https://github.com/jhoon-dev/lineage-canvas/blob/main/LICENSE" rel="license">MIT License</a>
+  </div>
+</footer>
 <dialog id="table-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="닫기">×</button></div><div id="dialog-body"></div></dialog>
 <script>
 'use strict';

@@ -17,8 +17,10 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL, make_url
 
 
+PROJECT_NAME = "Lineage Cnavas"
 TEMPLATE_PATH = Path(__file__).resolve().with_name("lineage_canvas_template.html")
 ENV_PATH = Path(__file__).resolve().with_name(".env")
+LICENSE_PATH = TEMPLATE_PATH.with_name("LICENSE")
 SHEETJS_DIR = TEMPLATE_PATH.parent / "vendor" / "sheetjs"
 
 
@@ -283,7 +285,7 @@ def export_lineage_canvas_html(
     relation_col: str = "relation_type",
     max_neighbors_per_click: int = 80,
     upstream_auto_depth: int = 12,
-    title: str = "LineageCanvas",
+    title: str = PROJECT_NAME,
     data_updated_at: Optional[str] = None,
 ):
     frames = []
@@ -353,7 +355,12 @@ def _render_canvas_html(template_path: Path, payload: dict, title: str, output_h
             f"HTML 템플릿 파일을 찾을 수 없습니다: {template_path}"
         ) from exc
 
-    replacements = {"__TITLE__": html.escape(title), "__PAYLOAD__": payload_json}
+    replacements = {
+        "__TITLE__": html.escape(title),
+        "__PROJECT_NAME__": PROJECT_NAME,
+        "__PAYLOAD__": payload_json,
+        "__PROJECT_LICENSE__": LICENSE_PATH.read_text(encoding="utf-8").rstrip(),
+    }
     if "__SHEETJS__" in html_template:
         sheetjs = (SHEETJS_DIR / "xlsx.mini.min.js").read_text(encoding="utf-8")
         # Escape the HTML comment openers in the vendored script's string literals.
@@ -389,7 +396,7 @@ export_lineage_explorer_html = export_lineage_canvas_html
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="Generate a table or job LineageCanvas HTML file.")
+    parser = argparse.ArgumentParser(description=f"Generate a table or job {PROJECT_NAME} HTML file.")
     parser.add_argument(
         "--mode", choices=["job", "table"], default="table",
         help="job: CSV Job Lineage; table: database Table Lineage (default)",
@@ -420,7 +427,7 @@ def main():
         initial_table=os.getenv("INITIAL_TABLE") or None,
         max_neighbors_per_click=int(os.getenv("MAX_NEIGHBORS_PER_CLICK", "80")),
         upstream_auto_depth=int(os.getenv("UPSTREAM_AUTO_DEPTH", "12")),
-        title=os.getenv("PAGE_TITLE", "LineageCanvas"),
+        title=os.getenv("PAGE_TITLE", PROJECT_NAME),
     )
     print(f"Created {Path(output_html).resolve()} ({len(cleaned)} edges)")
 
